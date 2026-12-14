@@ -1,7 +1,6 @@
-import bisect,os
-f,=os.listdir('/input');d=map(int,open('/input/'+f).read().split());w=open('/output/'+f[:-2]+'out','w').write
-next(d)
+import bisect,glob
+f,=glob.glob('/input/*');d=map(int,open(f).read().split());o=open('/output'+f[6:-2]+'out','w');next(d)
 for n in d:
  t=[]
- while n:n-=1;j=bisect.bisect_left(t,x:=next(d));t[j:j+1]=x,
- w(f'{len(t)}\n')
+ while n:n-=1;x=next(d);j=bisect.bisect(t,x-1);t[j:j+1]=x,
+ print(len(t),file=o)
